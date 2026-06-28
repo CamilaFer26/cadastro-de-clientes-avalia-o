@@ -446,7 +446,7 @@ public class TelaCadastro extends JFrame {
 							modelo.atualizarTabela(dao.listar());
 						}catch(DatabaseException e) {
 							JOptionPane.showMessageDialog(TelaCadastro.this, 
-									"Erro ao recuperar clientes da base de dados\nExcessão: " + e.getMessage(), "Alerta", 
+									e.getMessage(), "Alerta", 
 									JOptionPane.WARNING_MESSAGE);
 						}
 					}
@@ -459,6 +459,38 @@ public class TelaCadastro extends JFrame {
 		menuBar.add(mnNewMenu_2);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("Validar dados");
+		mntmNewMenuItem.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				try {
+					ArrayList<Cliente> clientes = dao.listar();
+					if(clientes.size() < 0) {
+						JOptionPane.showMessageDialog(TelaCadastro.this, 
+								"Não há clientes no banco de dados", "Aviso", 
+								JOptionPane.INFORMATION_MESSAGE);
+					}else {
+						int val = 0;
+						int non = 0;
+						
+						for(Cliente c : clientes) {
+							if(Validar.validarNome(c.getNome()) && Validar.validarEmail(c.getEmail()) && Validar.validarTelefone(c.getTelefone())) {
+								val++;
+							}else non++;
+						}
+						
+						JOptionPane.showMessageDialog(TelaCadastro.this, 
+								"Total de clientes válidos: " + val + "\nTotal de clientes inválidos: " + non, "Validação concluída", 
+								JOptionPane.INFORMATION_MESSAGE);
+					}
+				} catch (DatabaseException e1) {
+					JOptionPane.showMessageDialog(TelaCadastro.this, 
+							e1.getMessage(), "Alerta", 
+							JOptionPane.WARNING_MESSAGE);;
+				}	
+			}
+			
+		});
 		mnNewMenu_2.add(mntmNewMenuItem);
 		
 		//-------------------------- EXPORTAR RELATÓRIO -------------------
@@ -564,6 +596,9 @@ public class TelaCadastro extends JFrame {
 						e.getMessage(), "Alerta", 
 						JOptionPane.WARNING_MESSAGE);
 			}
+			JOptionPane.showMessageDialog(TelaCadastro.this, 
+					"Relatório exportado com sucesso", "Aviso", 
+					JOptionPane.INFORMATION_MESSAGE);
 		}catch(IOException e) {
 			JOptionPane.showMessageDialog(TelaCadastro.this, 
 					"Erro de gravação\n" + e.getMessage(), "Alerta", 
@@ -630,7 +665,10 @@ public class TelaCadastro extends JFrame {
 			}else {
 				try {
 					modelo.atualizarTabela(dao.listar());
-					System.out.printf("Importação concluida\n\nRegistros importados: %s\nRegistros rejeitados: %s", val, non);
+					JOptionPane.showMessageDialog(TelaCadastro.this, 
+							String.format("Registros importados: %s\nRegistros rejeitados: %s", val, non),
+							"Importação Concluída", 
+							JOptionPane.INFORMATION_MESSAGE);
 				}catch(DatabaseException e) {
 					JOptionPane.showMessageDialog(TelaCadastro.this, 
 							"Erro ao recuperar clientes da base de dados\nExcessão: " + e.getMessage(), "Alerta", 
