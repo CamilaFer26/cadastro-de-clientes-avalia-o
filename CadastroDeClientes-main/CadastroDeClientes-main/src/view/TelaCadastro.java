@@ -206,16 +206,19 @@ public class TelaCadastro extends JFrame {
 				}
 	
 				Cliente cliente = new Cliente(nome, telefone, email, sexo);
-				modelo.addCliente(cliente);					
+								
 				try {
 					dao.inserir(cliente);
+					modelo.addCliente(cliente);	
+					JOptionPane.showMessageDialog(TelaCadastro.this, 
+								"Cliente adicionado com sucesso!", "Sucesso!", 
+								JOptionPane.INFORMATION_MESSAGE);				
 				} catch (DatabaseException e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
+					JOptionPane.showMessageDialog(TelaCadastro.this, 
+							e1.getMessage(), "Alerta", 
+							JOptionPane.WARNING_MESSAGE);
 				}
-				JOptionPane.showMessageDialog(TelaCadastro.this, 
-							"Cliente adicionado com sucesso!", "Sucesso!", 
-							JOptionPane.INFORMATION_MESSAGE);
+	
 
 				textNome.setText("");
 				textTelefone.setText("");
@@ -338,7 +341,7 @@ public class TelaCadastro extends JFrame {
 				    Date fim = formato.parse(dataFim.getText());
 				    
 				    if(inicio.after(fim)) {
-						JOptionPane.showMessageDialog(TelaCadastro.this, "A data inicial deve anteceder a cada final", 
+						JOptionPane.showMessageDialog(TelaCadastro.this, "A data inicial deve anteceder a data final", 
 								"Aviso", JOptionPane.WARNING_MESSAGE);
 						return;
 				    }
